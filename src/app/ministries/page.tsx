@@ -49,7 +49,7 @@ const big: { id: string; h: string; when: string; p: string; photo: PhotoKey; ph
 const prayerSections = [
   {
     title: "Armstrong Family",
-    requests: ["Work"],
+    requests: ["Work", "Unspoken"],
   },
   {
     title: "Bankert Family",
@@ -64,6 +64,7 @@ const prayerSections = [
       "Pastor (foot pain)",
       "Tim Gabbert (in hospital, fell)",
       "Aunt Joyce (bereavement)",
+      "Dawn (bone cancer)",
     ],
   },
   {
@@ -75,12 +76,12 @@ const prayerSections = [
     requests: [
       "John/Lilia Swanson (bone marrow/stage 3)",
       "Myrtle/Deb (leg pain & doctor appointment/pneumonia/back pain)",
-      "Tim (health)",
+      "Linda Walton (pancreatic cancer)",
     ],
   },
   {
     title: "Extended Church Family",
-    requests: ["Mrs. Stine (shoulder recovery)", "George Chiggi (Health)"],
+    requests: ["Mrs. Stine (shoulder recovery)", "George Chiggi (health)"],
   },
   {
     title: "Glaze Family",
@@ -93,6 +94,7 @@ const prayerSections = [
     ],
   },
   { title: "Jones Family", requests: [] },
+  { title: "King Family", requests: ["Unspoken"] },
   {
     title: "Spell Family",
     requests: ["David (seizures)"],
@@ -102,9 +104,10 @@ const prayerSections = [
     requests: [
       "Patty Thompson/Gayle Anderson (heart procedure recovery/taking care)",
       "Emmitt/Clark/Shawn/Kevin (unspoken/health/job/dizzy & back)",
+      "Shulers/Shawn/Kevin (traveling)",
     ],
   },
-  { title: "Womack Family", requests: ["Health"] },
+  { title: "Womack Family", requests: ["Unspoken"] },
   {
     title: "Special Needs",
     requests: ["American leaders", "Military", "1st responders", "Israel", "Unspokens"],
