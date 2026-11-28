@@ -109,7 +109,13 @@ export default function Header() {
               </Link>
             )
           )}
-          <p className="mt-8 text-gold-light">
+          <a href="https://give.tithe.ly/?formId=000e4c6d-0076-49c6-be0e-56648495d720" className="btn btn-white mt-7 text-center">
+            Give Online
+          </a>
+          <a href="https://www.citrusmarriagecounseling.com/free-consultation" className="btn btn-gold mt-3 text-center">
+            Free Consultation
+          </a>
+          <p className="mt-6 text-gold-light">
             Sundays <span className="time font-bold text-white">10:00 AM</span> · {church.streetNumber} {church.street}, {church.city}
           </p>
         </nav>
