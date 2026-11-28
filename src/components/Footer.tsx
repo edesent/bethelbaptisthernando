@@ -68,6 +68,13 @@ export default function Footer() {
               </Link>
             </li>
           </ul>
+          <div className="mt-6 rounded-xl border border-white/15 bg-white/5 p-4">
+            <p className="font-semibold text-white">Know someone looking for a church?</p>
+            <p className="mt-1 text-sm text-white/75">Share Bethel’s website and invite them to visit.</p>
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbethelbaptisthernando.org" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex rounded-full bg-gold px-4 py-2 text-sm font-bold text-brown-deep hover:bg-gold-light">
+              Share our website
+            </a>
+          </div>
           <p className="mt-6 flex flex-wrap gap-4 text-white/85">
             <a href={church.facebook} className="hover:text-gold-light" rel="noopener">
               Facebook
