@@ -49,9 +49,12 @@ export default function Header() {
                 </Link>
               );
             })}
-            <Link href="/visit" className="btn btn-gold ml-3 px-5 py-2.5 text-sm">
-              Sunday <span className="time">10:00 AM</span>
-            </Link>
+            <a href="https://give.tithe.ly/?formId=000e4c6d-0076-49c6-be0e-56648495d720" className="btn btn-white ml-2 px-4 py-2.5 text-sm">
+              Give
+            </a>
+            <a href="https://www.citrusmarriagecounseling.com/free-consultation" className="btn btn-gold ml-2 px-4 py-2.5 text-sm">
+              Free Consultation
+            </a>
           </nav>
 
           <button
