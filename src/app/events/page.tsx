@@ -168,6 +168,33 @@ export default async function Events() {
           </figure>
         </div>
       </section>
+
+      {/* PHOTO GALLERY — all curated photos used across the main church site */}
+      <section id="gallery" className="scroll-mt-20 bg-paper">
+        <div className="wrap py-16 md:py-24">
+          <p className="eyebrow text-gold-deep" data-reveal>Life at Bethel</p>
+          <h2 className="display mt-3 text-4xl sm:text-5xl" data-reveal="1">
+            Photo <span className="script text-gold">gallery.</span>
+          </h2>
+          <p className="mt-4 max-w-2xl text-ink/75" data-reveal="2">
+            A look at our church family, worship, fellowship, outreach, youth activities and special days together.
+          </p>
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+            {Object.entries(photos).map(([key, photo]) => (
+              <figure key={key} className="group overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-ink/5">
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={photo.w}
+                  height={photo.h}
+                  sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
+                  className="aspect-square w-full object-cover transition duration-500 group-hover:scale-[1.04]"
+                />
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
     </>
   );
 }
