@@ -94,7 +94,6 @@ const prayerSections = [
     ],
   },
   { title: "Jones Family", requests: [] },
-  { title: "King Family", requests: ["Unspoken"] },
   {
     title: "Spell Family",
     requests: ["David (seizures)"],
