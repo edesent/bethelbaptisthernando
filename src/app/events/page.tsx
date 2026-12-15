@@ -189,7 +189,7 @@ export default async function Events() {
             <p className="mt-2 max-w-2xl text-sm text-ink/70">Each project is arranged from its earlier condition to its finished result.</p>
             <div className="mt-7 grid gap-6 md:grid-cols-2">
               {[
-                { title: "Sanctuary renovation", before: "sanctuaryBefore", after: "sanctuary", extras: ["sanctuaryMural"], note: "From the renovation to the completed mural and renewed sanctuary." },
+                { title: "Sanctuary renovation", before: "sanctuaryBefore", after: "sanctuary", note: "The sanctuary during renovation and after the work was completed." },
                 { title: "New entrance ramp", before: "rampBefore", after: "rampAfter", extra: "stepsAfter", note: "The old ramp, the new ramp, and the completed side steps." },
                 { title: "Church sign", before: "signBefore", after: "signAfter", note: "The former roadside sign and its replacement." },
                 { title: "Platform flooring", before: "floorBefore", after: "floorAfter", note: "The platform before and after the new flooring." },
