@@ -17,8 +17,8 @@ export default function EventsTabs({ children }: { children: ReactNode }) {
     <>
       <nav aria-label="Events page sections" className="sticky top-0 z-20 border-b border-ink/10 bg-paper/95 backdrop-blur">
         <div className="wrap flex gap-3 py-3">
-          <button type="button" aria-pressed={activeTab === "calendar"} onClick={() => setActiveTab("calendar")} className={tabClass(activeTab)}>Calendar</button>
-          <button type="button" aria-pressed={activeTab === "gallery"} onClick={() => setActiveTab("gallery")} className={tabClass(activeTab)}>Photo Gallery</button>
+          <button type="button" aria-pressed={activeTab === "calendar"} onClick={() => setActiveTab("calendar")} className={tabClass(activeTab === "calendar")}>Calendar</button>
+          <button type="button" aria-pressed={activeTab === "gallery"} onClick={() => setActiveTab("gallery")} className={tabClass(activeTab === "gallery")}>Photo Gallery</button>
         </div>
       </nav>
       {activeTab === "calendar" ? calendar : gallery}
