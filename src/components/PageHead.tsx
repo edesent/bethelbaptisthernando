@@ -12,7 +12,7 @@ export default function PageHead({
   eyebrow: string;
   title: React.ReactNode;
   lede?: string;
-  photo?: PhotoKey;
+  photo?: PhotoKey | false;
   position?: string;
 }) {
   const p = photos[photo];
