@@ -54,7 +54,7 @@ const prayerSections = [
   {
     title: "Bankert Family",
     requests: [
-      "Pregnancies — Tiffany M, Ashley B",
+      "Pregnancies — Tiffany M, Ashley B, Taylor M",
       "Baby Andrew Barnes, Baby Selah Higgins",
       "Crystal Zeiwey (kidney transplant)",
       "Bankert family (health/mom’s eye & lupus)",
