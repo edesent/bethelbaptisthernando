@@ -181,12 +181,8 @@ export default async function Events() {
           <p className="mt-4 max-w-2xl text-ink/75" data-reveal="2">
             A look at our church family, worship, fellowship, outreach, youth activities and special days together.
           </p>
-          <figure className="mt-8 max-w-lg overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-ink/5" data-reveal>
-            <Image src={photos.campfire.src} alt={photos.campfire.alt} width={photos.campfire.w} height={photos.campfire.h} sizes="(max-width: 512px) 100vw, 512px" className="aspect-[4/3] w-full object-cover" />
-            <figcaption className="px-5 py-3 text-sm text-muted">Campfire services, every Wednesday in March. Hot dogs, s’mores, singing by the fire and a Bible study.</figcaption>
-          </figure>
           <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-            {Object.entries(photos).map(([key, photo]) => (
+            {Object.entries(photos).filter(([key]) => key !== "campfire").map(([key, photo]) => (
               <figure key={key} className="group overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-ink/5">
                 <Image
                   src={photo.src}
