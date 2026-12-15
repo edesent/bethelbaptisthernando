@@ -210,7 +210,7 @@ export default async function Events() {
                       </figure>
                     </div>
                     <p className="mt-3 text-sm text-ink/70">{pair.note}</p>
-                    {extra && <figure className="mt-4 max-w-sm"><Image src={extra.src} alt={extra.alt} width={extra.w} height={extra.h} className="aspect-[4/3] w-full rounded-xl object-cover" /><figcaption className="mt-2 text-xs text-muted">Additional finished view</figcaption></figure>}
+                    {extra && <figure className="mt-4 max-w-sm"><Image src={extra.src} alt={extra.alt} width={extra.w} height={extra.h} className="aspect-[4/3] w-full rounded-xl object-cover" /><figcaption className="mt-2 text-xs text-muted">{"extraLabel" in pair ? pair.extraLabel : "Additional view"}</figcaption></figure>}
                   </article>
                 );
               })}
