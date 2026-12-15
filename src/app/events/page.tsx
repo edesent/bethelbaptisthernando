@@ -196,7 +196,7 @@ export default async function Events() {
               ].map((pair) => {
                 const before = photos[pair.before as keyof typeof photos];
                 const after = photos[pair.after as keyof typeof photos];
-                const extras = "extras" in pair ? pair.extras.map((key) => photos[key as keyof typeof photos]) : [];
+                const extras = "extras" in pair && pair.extras ? pair.extras.map((key) => photos[key as keyof typeof photos]) : [];
                 return (
                   <article key={pair.title} className="overflow-hidden rounded-2xl bg-white p-4 shadow-sm ring-1 ring-ink/5">
                     <h4 className="display-soft text-xl">{pair.title}</h4>
