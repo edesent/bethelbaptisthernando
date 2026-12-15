@@ -240,7 +240,7 @@ export default async function Events() {
             { title: "Harvest Fest — 2026", note: "Western-themed family fun, crafts, games and hayrides.", keys: ["harvestFestFamily", "harvestFestCowboys", "harvestFestHayride", "harvestFestSheriffKid", "harvestFestMomBaby", "harvestFestCrafts", "harvestFestTargetToss", "harvestFestSackRace"] },
           ].map((group) => (
             <div key={group.title} className="mt-12 rounded-3xl border border-gold-deep/15 bg-white/70 p-5 shadow-sm sm:mt-14 sm:p-7">
-              <p className="eyebrow text-gold-deep">Event collection</p>
+              <p className="eyebrow text-gold-deep">2026 event collection</p>
               <h3 className="display mt-2 text-3xl sm:text-4xl">{group.title}</h3>
               <p className="mt-2 text-sm text-ink/70">{group.note}</p>
               <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
