@@ -179,8 +179,9 @@ export default async function Events() {
             Photo <span className="script text-gold">gallery.</span>
           </h2>
           <p className="mt-4 max-w-2xl text-ink/75" data-reveal="2">
-            Browse by ministry and memories. Building projects are shown in before-and-after order, followed by the rest of church life.
+            Browse Bethel’s 2026 memories by ministry and project. Building projects are shown in before-and-after order, followed by the rest of church life.
           </p>
+          <p className="eyebrow mt-8 text-gold-deep">2026</p>
 
           <div className="mt-12">
             <p className="eyebrow text-gold-deep">Building projects</p>
