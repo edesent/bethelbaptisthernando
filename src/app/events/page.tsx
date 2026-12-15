@@ -189,8 +189,8 @@ export default async function Events() {
             <p className="mt-2 max-w-2xl text-sm text-ink/70">Each project is arranged from its earlier condition to its finished result.</p>
             <div className="mt-7 grid gap-6 md:grid-cols-2">
               {[
-                { title: "Sanctuary renovation", before: "sanctuaryBefore", after: "sanctuary", extra: "floorBefore", note: "The sanctuary before and after renovation, with a photo of the platform work in progress." },
-                { title: "New entrance ramp", before: "rampBefore", after: "rampAfter", extra: "stepsAfter", note: "The old ramp, the new ramp, and the completed side steps." },
+                { title: "Sanctuary renovation", before: "sanctuaryBefore", after: "sanctuary", extra: "floorBefore", extraLabel: "Platform work in progress", note: "The sanctuary before and after renovation, with a photo of the platform work in progress." },
+                { title: "New entrance ramp", before: "rampBefore", after: "rampAfter", extra: "stepsAfter", extraLabel: "Completed side steps", note: "The old ramp, the new ramp, and the completed side steps." },
                 { title: "Church sign", before: "signBefore", after: "signAfter", note: "The former roadside sign and its replacement." },
               ].map((pair) => {
                 const before = photos[pair.before as keyof typeof photos];
