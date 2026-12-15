@@ -227,7 +227,7 @@ export default async function Events() {
 
           {[
             { title: "Ordination Service", note: "The 2025 service of prayer, the laying on of hands, and a special moment with family.", keys: ["ordination", "ordinationCloseup", "ordinationPrayerGroup", "ordinationAtPulpit", "ordinationPastorSon"] },
-            { title: "Worship & Church Family", note: "Services, preaching, prayer and special church moments.", keys: ["heroFamily", "pastorFamilyCurrent", "pastorAndWife", "guestPreacher", "pastorPreaching", "pastorWifeSinging", "piano", "congregation", "childrenPraying", "churchFamily"] },
+            { title: "Worship & Church Family", note: "Services, preaching, prayer and special church moments.", keys: ["pastorFamilyCurrent", "pastorAndWife", "guestPreacher", "pastorPreaching", "pastorWifeSinging", "piano", "congregation", "childrenPraying", "churchFamily"] },
             { title: "Fellowship & Sunday Lunch", note: "Meals, fellowship and time spent together.", keys: ["tablesSet", "lunchTableClose", "lunchLadiesBlue", "lunchHall", "dadBabyPew"] },
             { title: "Children & Youth", note: "Sunday school, youth activities, camp and family fun.", keys: ["sundaySchoolKids", "youthRally", "youthBagGame", "youthConference", "campPastorBoys", "campField", "kidsBuckets", "airHockey", "lawnGames", "waterDayWall", "waterDayRun", "boyWaterGun"] },
             { title: "Vacation Bible School", note: "Ambassador Air and other VBS memories, from setup through the activities.", keys: ["depotTable", "vbsPilot", "vbsFlagsWide", "vbsSanctuary", "vbsStage", "vbsKids"] },
