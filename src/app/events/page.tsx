@@ -228,16 +228,16 @@ export default async function Events() {
           </div>
 
           {[
-            { title: "Sunday Worship & Church Family", note: "Church services, preaching, prayer and fellowship with our church family.", keys: ["pastorFamily", "pastorFamilyCurrent", "pastorAndWife", "guestPreacher", "pulpitBible", "openBible", "pastorPreaching", "pastorPulpitChild", "pastorWifeSinging", "piano", "congregation", "childrenPraying", "churchFamily"] },
+            { title: "Sunday Worship & Church Family — 2026", note: "Church services, preaching, prayer and fellowship with our church family.", keys: ["pastorFamily", "pastorFamilyCurrent", "pastorAndWife", "guestPreacher", "pulpitBible", "openBible", "pastorPreaching", "pastorPulpitChild", "pastorWifeSinging", "piano", "congregation", "childrenPraying", "churchFamily"] },
             { title: "Ordination Service — 2025", note: "A special service of prayer and recognition.", keys: ["ordination"] },
-            { title: "Sunday Lunch & Fellowship", note: "Our weekly meals, fellowship tables and time together.", keys: ["tablesSet", "lunchTableClose", "lunchLadiesBlue", "lunchLadies", "lunchHall", "dadBabyPew", "girlCup"] },
-            { title: "Sunday School", note: "Bible learning and time together in the classroom.", keys: ["sundaySchoolKids"] },
-            { title: "Youth Rally & Activities", note: "Youth meetings, games and activities at Bethel.", keys: ["youthRally", "youthBagGame", "kidsBuckets", "airHockey", "lawnGames"] },
-            { title: "Youth Camp & Conference", note: "Memories from camp and youth conference.", keys: ["campPastorBoys", "campField", "youthConference"] },
-            { title: "Water Day", note: "A day of outdoor games and summer fun.", keys: ["waterDayWall", "waterDayRun", "boyWaterGun", "yardWork"] },
-            { title: "Vacation Bible School — Ambassador Air", note: "VBS decorations, setup, stage activities and children.", keys: ["depotTable", "vbsPilot", "vbsFlagsWide", "vbsSanctuary", "vbsStage", "vbsKids"] },
-            { title: "Outreach & Community Ministry", note: "Sharing the Gospel, serving neighbors and ministry outreach.", keys: ["doorToDoor1", "doorToDoor2", "vanCrew", "van", "boysInVan"] },
-            { title: "Harvest Fest", note: "Western-themed family fun, crafts, games and hayrides.", keys: ["harvestFestFamily", "harvestFestCowboys", "harvestFestHayride", "harvestFestSheriffKid", "harvestFestMomBaby", "harvestFestCrafts", "harvestFestTargetToss", "harvestFestSackRace"] },
+            { title: "Sunday Lunch & Fellowship — 2026", note: "Our weekly meals, fellowship tables and time together.", keys: ["tablesSet", "lunchTableClose", "lunchLadiesBlue", "lunchLadies", "lunchHall", "dadBabyPew", "girlCup"] },
+            { title: "Sunday School — 2026", note: "Bible learning and time together in the classroom.", keys: ["sundaySchoolKids"] },
+            { title: "Youth Rally & Activities — 2026", note: "Youth meetings, games and activities at Bethel.", keys: ["youthRally", "youthBagGame", "kidsBuckets", "airHockey", "lawnGames"] },
+            { title: "Youth Camp & Conference — 2026", note: "Memories from camp and youth conference.", keys: ["campPastorBoys", "campField", "youthConference"] },
+            { title: "Water Day — 2026", note: "A day of outdoor games and summer fun.", keys: ["waterDayWall", "waterDayRun", "boyWaterGun", "yardWork"] },
+            { title: "Vacation Bible School — Ambassador Air — 2026", note: "VBS decorations, setup, stage activities and children.", keys: ["depotTable", "vbsPilot", "vbsFlagsWide", "vbsSanctuary", "vbsStage", "vbsKids"] },
+            { title: "Outreach & Community Ministry — 2026", note: "Sharing the Gospel, serving neighbors and ministry outreach.", keys: ["doorToDoor1", "doorToDoor2", "vanCrew", "van", "boysInVan"] },
+            { title: "Harvest Fest — 2026", note: "Western-themed family fun, crafts, games and hayrides.", keys: ["harvestFestFamily", "harvestFestCowboys", "harvestFestHayride", "harvestFestSheriffKid", "harvestFestMomBaby", "harvestFestCrafts", "harvestFestTargetToss", "harvestFestSackRace"] },
           ].map((group) => (
             <div key={group.title} className="mt-12 rounded-3xl border border-gold-deep/15 bg-white/70 p-5 shadow-sm sm:mt-14 sm:p-7">
               <p className="eyebrow text-gold-deep">Event collection</p>
