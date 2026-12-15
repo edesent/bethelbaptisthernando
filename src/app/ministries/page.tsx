@@ -68,7 +68,7 @@ const prayerSections = [
   },
   {
     title: "Bus Family",
-    requests: ["Layla", "London", "Nahla", "Ah’mari", "Ah’mani", "Anthony", "Maddison", "Nova"],
+    requests: ["Layla", "London", "Nahla", "Ah’mari", "Ah’mani", "Anthony", "Maddison", "Nova", "Abella", "Gracie"],
   },
   {
     title: "Cook Family",
