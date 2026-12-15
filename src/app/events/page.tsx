@@ -49,12 +49,6 @@ export default async function Events() {
         position="center 40%"
       />
 
-      <nav aria-label="Events page sections" className="sticky top-0 z-20 border-b border-ink/10 bg-paper/95 backdrop-blur">
-        <div className="wrap flex gap-3 py-3">
-          <a href="#calendar" className="rounded-full bg-white px-8 py-3.5 text-base font-extrabold text-ink shadow-sm ring-1 ring-ink/10 sm:px-10 sm:py-4 sm:text-lg">Calendar</a>
-          <a href="#gallery" className="rounded-full bg-white px-8 py-3.5 text-base font-extrabold text-ink shadow-sm ring-1 ring-ink/10 sm:px-10 sm:py-4 sm:text-lg">Photo Gallery</a>
-        </div>
-      </nav>
 
       {/* SPECIALS */}
       <section className="bg-paper">
