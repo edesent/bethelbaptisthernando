@@ -192,7 +192,6 @@ export default async function Events() {
                 { title: "Sanctuary renovation", before: "sanctuaryBefore", after: "sanctuary", extra: "sanctuaryMural", note: "From the renovation to the renewed sanctuary and finished mural." },
                 { title: "New entrance ramp", before: "rampBefore", after: "rampAfter", extra: "stepsAfter", note: "The old ramp, the new ramp, and the completed side steps." },
                 { title: "Church sign", before: "signBefore", after: "signAfter", note: "The former roadside sign and its replacement." },
-                { title: "Platform flooring", before: "floorBefore", after: "floorAfter", note: "The platform before and after the new flooring." },
               ].map((pair) => {
                 const before = photos[pair.before as keyof typeof photos];
                 const after = photos[pair.after as keyof typeof photos];
