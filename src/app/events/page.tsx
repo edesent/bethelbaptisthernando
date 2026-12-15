@@ -141,6 +141,16 @@ export default async function Events() {
         </div>
       </section>
 
+      {/* FEATURED CAMPFIRE SERVICE — shown on the Events page outside the gallery tab */}
+      <section className="bg-paper">
+        <div className="wrap py-10 md:py-14">
+          <figure className="max-w-64 overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-ink/5" data-reveal>
+            <Image src={photos.campfire.src} alt={photos.campfire.alt} width={photos.campfire.w} height={photos.campfire.h} sizes="256px" className="aspect-[4/3] w-full object-cover" />
+            <figcaption className="px-4 py-3 text-sm text-muted">Campfire services, every Wednesday in March. Hot dogs, s’mores, singing by the fire and a Bible study.</figcaption>
+          </figure>
+        </div>
+      </section>
+
       <EventsTabs>
       {/* THE CALENDAR ITSELF */}
       <section id="calendar" className="scroll-mt-20 bg-paper-deep">
