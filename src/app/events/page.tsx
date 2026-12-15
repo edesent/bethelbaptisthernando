@@ -241,7 +241,7 @@ export default async function Events() {
               <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
                 {group.keys.map((key) => {
                   const photo = photos[key as keyof typeof photos];
-                  return <figure key={key} className="group overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-ink/5"><Image src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw" className="aspect-square w-full object-cover transition duration-500 group-hover:scale-[1.04]" /></figure>;
+                  return <figure key={key} className="group overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-ink/5"><Image src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw" className="aspect-square w-full object-cover transition duration-500 group-hover:scale-[1.04]" />{key === "ordination" && <figcaption className="px-3 py-2 text-xs font-semibold text-muted">2025</figcaption>}</figure>;
                 })}
               </div>
             </div>
