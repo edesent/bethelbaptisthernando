@@ -228,7 +228,7 @@ export default async function Events() {
           </div>
 
           {[
-            { title: "Sunday Worship & Church Family — 2026", note: "Church services, preaching, prayer and fellowship with our church family.", keys: ["pastorFamily", "pastorFamilyCurrent", "pastorAndWife", "guestPreacher", "pulpitBible", "openBible", "pastorPreaching", "pastorPulpitChild", "pastorWifeSinging", "piano", "congregation", "childrenPraying", "churchFamily"] },
+            { title: "Sunday Worship & Church Family — 2026", note: "Church services, preaching, prayer and fellowship with our church family.", keys: ["pastorFamilyCurrent", "pastorAndWife", "guestPreacher", "pulpitBible", "openBible", "pastorPreaching", "pastorPulpitChild", "pastorWifeSinging", "piano", "congregation", "childrenPraying", "churchFamily"] },
             { title: "Ordination Service — 2025", note: "A special service of prayer and recognition.", keys: ["ordination"] },
             { title: "Sunday Lunch & Fellowship — 2026", note: "Our weekly meals, fellowship tables and time together.", keys: ["tablesSet", "lunchTableClose", "lunchLadiesBlue", "lunchLadies", "lunchHall", "dadBabyPew", "girlCup"] },
             { title: "Sunday School — 2026", note: "Bible learning and time together in the classroom.", keys: ["sundaySchoolKids"] },
