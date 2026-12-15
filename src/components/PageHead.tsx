@@ -20,7 +20,7 @@ export default function PageHead({
   const p = photo ? photos[photo] : null;
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-brown-deep text-white">
+      <section className={`relative isolate overflow-hidden ${black ? "bg-black" : "bg-brown-deep"} text-white`}>
         {p && <Image src={p.src} alt={p.alt} fill priority sizes="100vw" className="object-cover" style={{ objectPosition: position }} />}
         {p && <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(29,24,21,0.95)_0%,rgba(29,24,21,0.7)_45%,rgba(29,24,21,0.35)_100%)]" aria-hidden />}
         {!p && <div className="absolute inset-0 bg-[linear-gradient(135deg,#30251f,#171310)]" aria-hidden /> }
