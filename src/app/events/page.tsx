@@ -182,7 +182,7 @@ export default async function Events() {
             A look at our church family, worship, fellowship, outreach, youth activities and special days together.
           </p>
           <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-            {Object.entries(photos).filter(([key]) => key !== "campfire").map(([key, photo]) => (
+            {Object.entries(photos).filter(([key]) => !["campfire", "depot", "chalkArtist", "buildingOld", "buildingBw"].includes(key)).map(([key, photo]) => (
               <figure key={key} className="group overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-ink/5">
                 <Image
                   src={photo.src}
