@@ -147,7 +147,7 @@ export default async function Events() {
       </section>
 
       {/* THE CALENDAR ITSELF */}
-      <section className="bg-paper-deep">
+      <section id="calendar" className="scroll-mt-20 bg-paper-deep">
         <div className="wrap py-16 md:py-24">
           <div className="grid gap-8 md:grid-cols-[1fr_1fr] md:items-end">
             <div data-reveal>
