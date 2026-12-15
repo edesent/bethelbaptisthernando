@@ -15,6 +15,7 @@ export default function PageHead({
   lede?: string;
   photo?: PhotoKey | false;
   position?: string;
+  black?: boolean;
 }) {
   const p = photo ? photos[photo] : null;
   return (
