@@ -144,8 +144,8 @@ export default async function Events() {
       {/* FEATURED CAMPFIRE SERVICE — shown on the Events page outside the gallery tab */}
       <section className="bg-paper">
         <div className="wrap py-10 md:py-14">
-          <figure className="mx-auto w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-xl ring-1 ring-ink/10" data-reveal>
-            <Image src={photos.campfire.src} alt={photos.campfire.alt} width={photos.campfire.w} height={photos.campfire.h} sizes="(min-width: 1024px) 1024px, 100vw" className="aspect-[16/9] w-full object-cover" />
+          <figure className="max-w-64 overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-ink/5" data-reveal>
+            <Image src={photos.campfire.src} alt={photos.campfire.alt} width={photos.campfire.w} height={photos.campfire.h} sizes="256px" className="aspect-[4/3] w-full object-cover" />
             <figcaption className="px-4 py-3 text-sm text-muted">Campfire services, every Wednesday in March. Hot dogs, s’mores, singing by the fire and a Bible study.</figcaption>
           </figure>
         </div>
@@ -184,14 +184,15 @@ export default async function Events() {
           <p className="eyebrow mt-8 text-gold-deep">2026</p>
 
           <div className="mt-12">
-            <p className="eyebrow text-gold-deep">Building projects · 2026</p>
+            <p className="eyebrow text-gold-deep">Building projects</p>
             <h3 className="display mt-2 text-3xl">Before &amp; after.</h3>
             <p className="mt-2 max-w-2xl text-sm text-ink/70">Each project is arranged from its earlier condition to its finished result.</p>
             <div className="mt-7 grid gap-6 md:grid-cols-2">
               {[
-                { title: "Sanctuary renovation — 2026", before: "muralPainting", after: "sanctuary", extra: "floorBefore", extraLabel: "Platform work in progress · 2026", secondAfter: "sanctuaryMural", secondAfterLabel: "Finished sanctuary with painted back wall · 2026", note: "The sanctuary during the renovation, the finished sanctuary, and the finished sanctuary with its painted back wall." },
-                { title: "New entrance ramp — 2026", before: "rampBefore", after: "rampAfter", extra: "stepsAfter", extraLabel: "Completed side steps · 2026", note: "The old ramp, the new ramp, and the completed side steps." },
-                { title: "Church sign — 2026", before: "signBefore", after: "signAfter", note: "The former roadside sign and its replacement." },
+                { title: "Sanctuary renovation", before: "sanctuaryBefore", after: "sanctuary", extra: "sanctuaryMural", note: "From the renovation to the renewed sanctuary and finished mural." },
+                { title: "New entrance ramp", before: "rampBefore", after: "rampAfter", extra: "stepsAfter", note: "The old ramp, the new ramp, and the completed side steps." },
+                { title: "Church sign", before: "signBefore", after: "signAfter", note: "The former roadside sign and its replacement." },
+                { title: "Platform flooring", before: "floorBefore", after: "floorAfter", note: "The platform before and after the new flooring." },
               ].map((pair) => {
                 const before = photos[pair.before as keyof typeof photos];
                 const after = photos[pair.after as keyof typeof photos];
@@ -210,16 +211,15 @@ export default async function Events() {
                       </figure>
                     </div>
                     <p className="mt-3 text-sm text-ink/70">{pair.note}</p>
-                    {extra && <figure className="mt-4 max-w-sm"><Image src={extra.src} alt={extra.alt} width={extra.w} height={extra.h} className="aspect-[4/3] w-full rounded-xl object-cover" /><figcaption className="mt-2 text-xs text-muted">{"extraLabel" in pair ? pair.extraLabel : "Additional view"}</figcaption></figure>}
-                    {"secondAfter" in pair && pair.secondAfter && (() => { const finished = photos[pair.secondAfter as keyof typeof photos]; return <figure className="mt-4 max-w-sm"><Image src={finished.src} alt={finished.alt} width={finished.w} height={finished.h} className="aspect-[4/3] w-full rounded-xl object-cover" /><figcaption className="mt-2 text-xs font-bold uppercase tracking-wider text-muted">{"secondAfterLabel" in pair ? pair.secondAfterLabel : "After"}</figcaption></figure>; })()}
+                    {extra && <figure className="mt-4 max-w-sm"><Image src={extra.src} alt={extra.alt} width={extra.w} height={extra.h} className="aspect-[4/3] w-full rounded-xl object-cover" /><figcaption className="mt-2 text-xs text-muted">Additional finished view</figcaption></figure>}
                   </article>
                 );
               })}
             </div>
             <div className="mt-7">
-              <h4 className="display-soft text-xl">Other repairs and improvements — 2026</h4>
+              <h4 className="display-soft text-xl">Other repairs and improvements</h4>
               <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
-                {["renovationWall", "muralPainting", "roof", "bathroomReno", "churchFront", "churchSunset", "steepleSunset", "welcomeWall"].map((key) => {
+                {["renovationWall", "muralPainting", "roof", "bathroomReno", "churchFront", "churchSunset", "steepleSunset", "welcomeWall", "welcomeWallCurrent"].map((key) => {
                   const photo = photos[key as keyof typeof photos];
                   return <figure key={key} className="overflow-hidden rounded-xl bg-white shadow-sm"><Image src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} className="aspect-square w-full object-cover" /></figure>;
                 })}
@@ -228,20 +228,15 @@ export default async function Events() {
           </div>
 
           {[
-            { title: "Sunday Worship & Church Family — 2026", note: "Church services, preaching, prayer and fellowship with our church family.", keys: ["pastorFamilyCurrent", "pastorAndWife", "guestPreacher", "pulpitBible", "openBible", "pastorPreaching", "pastorPulpitChild", "pastorWifeSinging", "piano", "congregation", "childrenPraying", "churchFamily"] },
-            { title: "Ordination Service — 2025", note: "A special service of prayer and recognition.", keys: ["ordination"] },
-            { title: "Sunday Lunch & Fellowship — 2026", note: "Our weekly meals, fellowship tables and time together.", keys: ["tablesSet", "lunchTableClose", "lunchLadiesBlue", "lunchLadies", "lunchHall", "dadBabyPew", "girlCup"] },
-            { title: "Sunday School — 2026", note: "Bible learning and time together in the classroom.", keys: ["sundaySchoolKids"] },
-            { title: "Youth Rally & Activities — 2026", note: "Youth meetings, games and activities at Bethel.", keys: ["youthRally", "youthBagGame", "kidsBuckets", "airHockey", "lawnGames"] },
-            { title: "Youth Camp & Conference — 2026", note: "Memories from camp and youth conference.", keys: ["campPastorBoys", "campField", "youthConference"] },
-            { title: "Water Day — 2026", note: "A day of outdoor games and summer fun.", keys: ["waterDayWall", "waterDayRun", "boyWaterGun", "yardWork"] },
-            { title: "Vacation Bible School — Ambassador Air — 2026", note: "VBS decorations, setup, stage activities and children.", keys: ["depotTable", "vbsPilot", "vbsFlagsWide", "vbsSanctuary", "vbsStage", "vbsKids"] },
-            { title: "Outreach & Community Ministry — 2026", note: "Sharing the Gospel, serving neighbors and ministry outreach.", keys: ["doorToDoor1", "doorToDoor2", "vanCrew", "van", "boysInVan"] },
-            { title: "Harvest Fest — 2026", note: "Western-themed family fun, crafts, games and hayrides.", keys: ["harvestFestFamily", "harvestFestCowboys", "harvestFestHayride", "harvestFestSheriffKid", "harvestFestMomBaby", "harvestFestCrafts", "harvestFestTargetToss", "harvestFestSackRace"] },
+            { title: "Worship & Church Family", note: "Services, preaching, prayer and special church moments.", keys: ["heroFamily", "heroFamilyPhone", "pastorFamily", "pastorFamilyCurrent", "pastorAndWife", "ordination", "guestPreacher", "pulpitBible", "openBible", "pastorPreaching", "pastorPulpitChild", "pastorWifeSinging", "piano", "congregation", "childrenPraying", "churchFamily"] },
+            { title: "Fellowship & Sunday Lunch", note: "Meals, fellowship and time spent together.", keys: ["tablesSet", "lunchTableClose", "lunchLadiesBlue", "lunchLadies", "lunchHall", "dadBabyPew", "girlCup"] },
+            { title: "Children & Youth", note: "Sunday school, youth activities, camp and family fun.", keys: ["sundaySchoolKids", "youthRally", "youthBagGame", "youthConference", "campPastorBoys", "campField", "kidsBuckets", "airHockey", "lawnGames", "waterDayWall", "waterDayRun", "boyWaterGun"] },
+            { title: "Vacation Bible School", note: "Ambassador Air and other VBS memories, from setup through the activities.", keys: ["depotTable", "vbsPilot", "vbsFlagsWide", "vbsSanctuary", "vbsStage", "vbsKids"] },
+            { title: "Outreach & Ministry", note: "Sharing the Gospel and serving our neighbors.", keys: ["doorToDoor1", "doorToDoor2", "yardWork", "vanCrew", "van", "boysInVan"] },
+            { title: "Harvest Fest", note: "A day of western-themed fun and activities for the whole family.", keys: ["harvestFestFamily", "harvestFestCowboys", "harvestFestHayride", "harvestFestSheriffKid", "harvestFestMomBaby", "harvestFestCrafts", "harvestFestTargetToss", "harvestFestSackRace"] },
           ].map((group) => (
-            <div key={group.title} className="mt-12 rounded-3xl border border-gold-deep/15 bg-white/70 p-5 shadow-sm sm:mt-14 sm:p-7">
-              <p className="eyebrow text-gold-deep">2026 event collection</p>
-              <h3 className="display mt-2 text-3xl sm:text-4xl">{group.title}</h3>
+            <div key={group.title} className="mt-14">
+              <h3 className="display mt-2 text-3xl">{group.title}</h3>
               <p className="mt-2 text-sm text-ink/70">{group.note}</p>
               <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
                 {group.keys.map((key) => {
