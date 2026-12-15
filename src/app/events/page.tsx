@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SermonMiniWindow from "@/components/SermonMiniWindow";
+import EventsTabs from "@/components/EventsTabs";
 import Image from "next/image";
 import PageHead from "@/components/PageHead";
 import { addDays, calendarBetween, fmtDay, fmtTime, nowInChurch, relativeDay } from "@/lib/calendar";
