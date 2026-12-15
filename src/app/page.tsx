@@ -203,10 +203,6 @@ export default async function Home() {
           <div className="mt-10" data-reveal>
             <Banners items={liveBanners} />
           </div>
-          <figure className="mt-8 w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-ink/5" data-reveal>
-            <Image src={photos.campfire.src} alt={photos.campfire.alt} width={photos.campfire.w} height={photos.campfire.h} sizes="(min-width: 672px) 672px, 100vw" className="aspect-[4/3] w-full object-cover" />
-            <figcaption className="px-4 py-3 text-sm text-muted">Campfire services, every Wednesday in March. Hot dogs, s’mores, singing by the fire and a Bible study.</figcaption>
-          </figure>
           <div className="mt-8 grid gap-6 md:grid-cols-2" data-reveal="1">
             <div className="contents">
               <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-ink/5">
