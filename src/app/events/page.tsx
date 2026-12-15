@@ -171,7 +171,7 @@ export default async function Events() {
         </div>
       </section>
 
-      {/* PHOTO GALLERY — all curated photos used across the main church site */}
+      {/* PHOTO GALLERY — grouped by ministry and arranged in a clear story order */}
       <section id="gallery" className="scroll-mt-20 bg-paper">
         <div className="wrap py-16 md:py-24">
           <p className="eyebrow text-gold-deep" data-reveal>Life at Bethel</p>
@@ -179,22 +179,72 @@ export default async function Events() {
             Photo <span className="script text-gold">gallery.</span>
           </h2>
           <p className="mt-4 max-w-2xl text-ink/75" data-reveal="2">
-            A look at our church family, worship, fellowship, outreach, youth activities and special days together.
+            Browse by ministry and memories. Building projects are shown in before-and-after order, followed by the rest of church life.
           </p>
-          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-            {Object.entries(photos).filter(([key]) => !["campfire", "depot", "chalkArtist", "buildingOld", "buildingBw"].includes(key)).map(([key, photo]) => (
-              <figure key={key} className="group overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-ink/5">
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  width={photo.w}
-                  height={photo.h}
-                  sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
-                  className="aspect-square w-full object-cover transition duration-500 group-hover:scale-[1.04]"
-                />
-              </figure>
-            ))}
+
+          <div className="mt-12">
+            <p className="eyebrow text-gold-deep">Building projects</p>
+            <h3 className="display mt-2 text-3xl">Before &amp; after.</h3>
+            <p className="mt-2 max-w-2xl text-sm text-ink/70">Each project is arranged from its earlier condition to its finished result.</p>
+            <div className="mt-7 grid gap-6 md:grid-cols-2">
+              {[
+                { title: "Sanctuary renovation", before: "sanctuaryBefore", after: "sanctuary", extra: "sanctuaryMural", note: "From the renovation to the renewed sanctuary and finished mural." },
+                { title: "New entrance ramp", before: "rampBefore", after: "rampAfter", extra: "stepsAfter", note: "The old ramp, the new ramp, and the completed side steps." },
+                { title: "Church sign", before: "signBefore", after: "signAfter", note: "The former roadside sign and its replacement." },
+                { title: "Platform flooring", before: "floorBefore", after: "floorAfter", note: "The platform before and after the new flooring." },
+              ].map((pair) => {
+                const before = photos[pair.before as keyof typeof photos];
+                const after = photos[pair.after as keyof typeof photos];
+                const extra = "extra" in pair ? photos[pair.extra as keyof typeof photos] : null;
+                return (
+                  <article key={pair.title} className="overflow-hidden rounded-2xl bg-white p-4 shadow-sm ring-1 ring-ink/5">
+                    <h4 className="display-soft text-xl">{pair.title}</h4>
+                    <div className="mt-4 grid grid-cols-2 gap-3">
+                      <figure>
+                        <Image src={before.src} alt={before.alt} width={before.w} height={before.h} className="aspect-[4/3] w-full rounded-xl object-cover" />
+                        <figcaption className="mt-2 text-xs font-bold uppercase tracking-wider text-muted">Before</figcaption>
+                      </figure>
+                      <figure>
+                        <Image src={after.src} alt={after.alt} width={after.w} height={after.h} className="aspect-[4/3] w-full rounded-xl object-cover" />
+                        <figcaption className="mt-2 text-xs font-bold uppercase tracking-wider text-muted">After</figcaption>
+                      </figure>
+                    </div>
+                    <p className="mt-3 text-sm text-ink/70">{pair.note}</p>
+                    {extra && <figure className="mt-4 max-w-sm"><Image src={extra.src} alt={extra.alt} width={extra.w} height={extra.h} className="aspect-[4/3] w-full rounded-xl object-cover" /><figcaption className="mt-2 text-xs text-muted">Additional finished view</figcaption></figure>}
+                  </article>
+                );
+              })}
+            </div>
+            <div className="mt-7">
+              <h4 className="display-soft text-xl">Other repairs and improvements</h4>
+              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+                {["renovationWall", "muralPainting", "roof", "bathroomReno", "churchFront", "churchSunset", "steepleSunset", "welcomeWall", "welcomeWallCurrent"].map((key) => {
+                  const photo = photos[key as keyof typeof photos];
+                  return <figure key={key} className="overflow-hidden rounded-xl bg-white shadow-sm"><Image src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} className="aspect-square w-full object-cover" /></figure>;
+                })}
+              </div>
+            </div>
           </div>
+
+          {[
+            { title: "Worship & Church Family", note: "Services, preaching, prayer and special church moments.", keys: ["heroFamily", "heroFamilyPhone", "pastorFamily", "pastorFamilyCurrent", "pastorAndWife", "ordination", "guestPreacher", "pulpitBible", "openBible", "pastorPreaching", "pastorPulpitChild", "pastorWifeSinging", "piano", "congregation", "childrenPraying", "churchFamily"] },
+            { title: "Fellowship & Sunday Lunch", note: "Meals, fellowship and time spent together.", keys: ["tablesSet", "lunchTableClose", "lunchLadiesBlue", "lunchLadies", "lunchHall", "dadBabyPew", "girlCup"] },
+            { title: "Children & Youth", note: "Sunday school, youth activities, camp and family fun.", keys: ["sundaySchoolKids", "youthRally", "youthBagGame", "youthConference", "campPastorBoys", "campField", "kidsBuckets", "airHockey", "lawnGames", "waterDayWall", "waterDayRun", "boyWaterGun"] },
+            { title: "Vacation Bible School", note: "Ambassador Air and other VBS memories, from setup through the activities.", keys: ["depotTable", "vbsPilot", "vbsFlagsWide", "vbsSanctuary", "vbsStage", "vbsKids"] },
+            { title: "Outreach & Ministry", note: "Sharing the Gospel and serving our neighbors.", keys: ["doorToDoor1", "doorToDoor2", "yardWork", "vanCrew", "van", "boysInVan"] },
+            { title: "Harvest Fest", note: "A day of western-themed fun and activities for the whole family.", keys: ["harvestFestFamily", "harvestFestCowboys", "harvestFestHayride", "harvestFestSheriffKid", "harvestFestMomBaby", "harvestFestCrafts", "harvestFestTargetToss", "harvestFestSackRace"] },
+          ].map((group) => (
+            <div key={group.title} className="mt-14">
+              <h3 className="display mt-2 text-3xl">{group.title}</h3>
+              <p className="mt-2 text-sm text-ink/70">{group.note}</p>
+              <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+                {group.keys.map((key) => {
+                  const photo = photos[key as keyof typeof photos];
+                  return <figure key={key} className="group overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-ink/5"><Image src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw" className="aspect-square w-full object-cover transition duration-500 group-hover:scale-[1.04]" /></figure>;
+                })}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
       </EventsTabs>
