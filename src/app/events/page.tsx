@@ -184,7 +184,7 @@ export default async function Events() {
           <p className="eyebrow mt-8 text-gold-deep">2026</p>
 
           <div className="mt-12">
-            <p className="eyebrow text-gold-deep">Building projects</p>
+            <p className="eyebrow text-gold-deep">Building projects · 2026</p>
             <h3 className="display mt-2 text-3xl">Before &amp; after.</h3>
             <p className="mt-2 max-w-2xl text-sm text-ink/70">Each project is arranged from its earlier condition to its finished result.</p>
             <div className="mt-7 grid gap-6 md:grid-cols-2">
