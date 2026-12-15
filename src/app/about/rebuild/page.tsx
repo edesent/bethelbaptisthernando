@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import PageHead from "@/components/PageHead";
 import { photos, type PhotoKey } from "@/lib/photos";
-import { church, giving } from "@/lib/site";
+import { church } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "The rebuild",
