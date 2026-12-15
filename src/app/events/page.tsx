@@ -228,12 +228,16 @@ export default async function Events() {
           </div>
 
           {[
-            { title: "Worship & Church Family", note: "Services, preaching, prayer and special church moments.", keys: ["heroFamily", "heroFamilyPhone", "pastorFamily", "pastorFamilyCurrent", "pastorAndWife", "ordination", "guestPreacher", "pulpitBible", "openBible", "pastorPreaching", "pastorPulpitChild", "pastorWifeSinging", "piano", "congregation", "childrenPraying", "churchFamily"] },
-            { title: "Fellowship & Sunday Lunch", note: "Meals, fellowship and time spent together.", keys: ["tablesSet", "lunchTableClose", "lunchLadiesBlue", "lunchLadies", "lunchHall", "dadBabyPew", "girlCup"] },
-            { title: "Children & Youth", note: "Sunday school, youth activities, camp and family fun.", keys: ["sundaySchoolKids", "youthRally", "youthBagGame", "youthConference", "campPastorBoys", "campField", "kidsBuckets", "airHockey", "lawnGames", "waterDayWall", "waterDayRun", "boyWaterGun"] },
-            { title: "Vacation Bible School", note: "Ambassador Air and other VBS memories, from setup through the activities.", keys: ["depotTable", "vbsPilot", "vbsFlagsWide", "vbsSanctuary", "vbsStage", "vbsKids"] },
-            { title: "Outreach & Ministry", note: "Sharing the Gospel and serving our neighbors.", keys: ["doorToDoor1", "doorToDoor2", "yardWork", "vanCrew", "van", "boysInVan"] },
-            { title: "Harvest Fest", note: "A day of western-themed fun and activities for the whole family.", keys: ["harvestFestFamily", "harvestFestCowboys", "harvestFestHayride", "harvestFestSheriffKid", "harvestFestMomBaby", "harvestFestCrafts", "harvestFestTargetToss", "harvestFestSackRace"] },
+            { title: "Sunday Worship & Church Family", note: "Church services, preaching, prayer and fellowship with our church family.", keys: ["pastorFamily", "pastorFamilyCurrent", "pastorAndWife", "guestPreacher", "pulpitBible", "openBible", "pastorPreaching", "pastorPulpitChild", "pastorWifeSinging", "piano", "congregation", "childrenPraying", "churchFamily"] },
+            { title: "Ordination Service — 2025", note: "A special service of prayer and recognition.", keys: ["ordination"] },
+            { title: "Sunday Lunch & Fellowship", note: "Our weekly meals, fellowship tables and time together.", keys: ["tablesSet", "lunchTableClose", "lunchLadiesBlue", "lunchLadies", "lunchHall", "dadBabyPew", "girlCup"] },
+            { title: "Sunday School", note: "Bible learning and time together in the classroom.", keys: ["sundaySchoolKids"] },
+            { title: "Youth Rally & Activities", note: "Youth meetings, games and activities at Bethel.", keys: ["youthRally", "youthBagGame", "kidsBuckets", "airHockey", "lawnGames"] },
+            { title: "Youth Camp & Conference", note: "Memories from camp and youth conference.", keys: ["campPastorBoys", "campField", "youthConference"] },
+            { title: "Water Day", note: "A day of outdoor games and summer fun.", keys: ["waterDayWall", "waterDayRun", "boyWaterGun", "yardWork"] },
+            { title: "Vacation Bible School — Ambassador Air", note: "VBS decorations, setup, stage activities and children.", keys: ["depotTable", "vbsPilot", "vbsFlagsWide", "vbsSanctuary", "vbsStage", "vbsKids"] },
+            { title: "Outreach & Community Ministry", note: "Sharing the Gospel, serving neighbors and ministry outreach.", keys: ["doorToDoor1", "doorToDoor2", "vanCrew", "van", "boysInVan"] },
+            { title: "Harvest Fest", note: "Western-themed family fun, crafts, games and hayrides.", keys: ["harvestFestFamily", "harvestFestCowboys", "harvestFestHayride", "harvestFestSheriffKid", "harvestFestMomBaby", "harvestFestCrafts", "harvestFestTargetToss", "harvestFestSackRace"] },
           ].map((group) => (
             <div key={group.title} className="mt-14">
               <h3 className="display mt-2 text-3xl">{group.title}</h3>
