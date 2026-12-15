@@ -92,7 +92,7 @@ const prayerSections = [
       "Melissa (anxiety)",
     ],
   },
-  { title: "Jones Family", requests: [] },
+  { title: "Jones Family", requests: ["Miss Anna (health)"] },
   {
     title: "Spell Family",
     requests: ["David (seizures)"],
