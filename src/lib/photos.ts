@@ -47,7 +47,7 @@ export const photos = {
   floorBefore: { src: "/photos/floor-before.jpg", w: 640, h: 480, alt: "Two men on their knees laying subfloor on the platform" },
   floorAfter: { src: "/photos/floor-after.jpg", w: 480, h: 640, alt: "New wood-look flooring running down the hall" },
   roof: { src: "/photos/roof.jpg", w: 640, h: 480, alt: "On the roof: a fresh white coating going on under a blue Florida sky" },
-  ordination: { src: "/photos/ordination.jpg", w: 1188, h: 1280, alt: "Pastors laying hands on Brandon Bankert at his ordination, December 2025" },
+  ordination: { src: "/photos/ordination.jpg", w: 1188, h: 1280, alt: "Pastors laying hands on Brandon Bankert at his ordination in 2026" },
   campfire: { src: "/photos/campfire.jpg", w: 1800, h: 1350, alt: "The church in folding chairs around a campfire at night" },
   van: { src: "/photos/van-family.jpg", w: 1800, h: 1350, alt: "Members of Bethel with children in front of the church van" },
   welcomeWall: { src: "/photos/welcome-wall-current.jpg", w: 1350, h: 1800, alt: "The new Welcome to Bethel Baptist Church sign inside the entrance, above the welcome table" },
