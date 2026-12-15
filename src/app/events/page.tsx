@@ -219,7 +219,7 @@ export default async function Events() {
             <div className="mt-7">
               <h4 className="display-soft text-xl">Other repairs and improvements</h4>
               <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
-                {["muralPainting", "roof", "bathroomReno", "churchFront", "churchSunset", "steepleSunset", "welcomeWall", "welcomeWallCurrent"].map((key) => {
+                {["roof", "bathroomReno", "churchFront", "churchSunset", "steepleSunset", "welcomeWall", "welcomeWallCurrent"].map((key) => {
                   const photo = photos[key as keyof typeof photos];
                   return <figure key={key} className="overflow-hidden rounded-xl bg-white shadow-sm"><Image src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} className="aspect-square w-full object-cover" /></figure>;
                 })}
