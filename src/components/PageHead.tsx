@@ -15,7 +15,7 @@ export default function PageHead({
   photo?: PhotoKey | false;
   position?: string;
 }) {
-  const p = photos[photo];
+  const p = photo ? photos[photo] : null;
   return (
     <>
       <section className="relative isolate overflow-hidden bg-brown-deep text-white">
