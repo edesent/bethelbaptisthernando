@@ -229,7 +229,7 @@ export default async function Events() {
 
           {[
             { title: "Worship & Church Family", note: "Services, preaching, prayer and special church moments.", keys: ["heroFamily", "heroFamilyPhone", "pastorFamily", "pastorFamilyCurrent", "pastorAndWife", "ordination", "guestPreacher", "openBible", "pastorPreaching", "pastorWifeSinging", "piano", "congregation", "childrenPraying", "churchFamily"] },
-            { title: "Fellowship & Sunday Lunch", note: "Meals, fellowship and time spent together.", keys: ["tablesSet", "lunchTableClose", "lunchLadiesBlue", "lunchLadies", "lunchHall", "dadBabyPew", "girlCup"] },
+            { title: "Fellowship & Sunday Lunch", note: "Meals, fellowship and time spent together.", keys: ["tablesSet", "lunchTableClose", "lunchLadiesBlue", "lunchLadies", "lunchHall", "dadBabyPew"] },
             { title: "Children & Youth", note: "Sunday school, youth activities, camp and family fun.", keys: ["sundaySchoolKids", "youthRally", "youthBagGame", "youthConference", "campPastorBoys", "campField", "kidsBuckets", "airHockey", "lawnGames", "waterDayWall", "waterDayRun", "boyWaterGun"] },
             { title: "Vacation Bible School", note: "Ambassador Air and other VBS memories, from setup through the activities.", keys: ["depotTable", "vbsPilot", "vbsFlagsWide", "vbsSanctuary", "vbsStage", "vbsKids"] },
             { title: "Outreach & Ministry", note: "Sharing the Gospel and serving our neighbors.", keys: ["doorToDoor1", "doorToDoor2", "yardWork", "vanCrew", "van", "boysInVan"] },
