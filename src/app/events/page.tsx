@@ -97,19 +97,22 @@ export default async function Events() {
             <p className="eyebrow text-gold-deep">The next two weeks</p>
             <h2 className="display mt-3 text-4xl">Day by day.</h2>
             <div className="mt-8 space-y-6">
-              {[...agenda.entries()].map(([date, items]) => (
-                <div key={date} className="grid grid-cols-[6.5rem_1fr] gap-4 border-t border-ink/10 pt-4">
-                  <p className="time pt-0.5 text-sm font-extrabold uppercase tracking-wider text-gold-deep">{relativeDay(date)}</p>
-                  <ul className="space-y-1.5">
-                    {items.map((e) => (
-                      <li key={`${e.time24}${e.title}`} className="flex items-baseline gap-3">
-                        <span className="time w-20 shrink-0 text-sm text-muted">{e.time24 ? fmtTime(e.time24) : "All day"}</span>
-                        <span className={e.standing ? "" : "font-bold"}>{e.title}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+              {[...agenda.entries()].map(([date, items]) => {
+                const isToday = date === now.date;
+                return (
+                  <div key={date} className={"grid grid-cols-[6.5rem_1fr] gap-4 rounded-xl border-t border-ink/10 px-3 pt-4 " + (isToday ? "bg-gold/10 ring-1 ring-gold/40" : "")}>
+                    <p className={"time pt-0.5 text-sm font-extrabold uppercase tracking-wider " + (isToday ? "text-ink" : "text-gold-deep")}>{isToday ? "Today" : relativeDay(date)}</p>
+                    <ul className="space-y-1.5 pb-3">
+                      {items.map((e) => (
+                        <li key={e.date + e.time24 + e.title} className="flex items-baseline gap-3 rounded-md bg-gold/10 px-2 py-1">
+                          <span className="time w-20 shrink-0 text-sm font-semibold text-gold-deep">{e.time24 ? fmtTime(e.time24) : "All day"}</span>
+                          <span className="font-bold text-ink">{e.title}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
             </div>
           </div>
           <div data-reveal="1">
