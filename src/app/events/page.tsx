@@ -144,10 +144,16 @@ export default async function Events() {
       {/* FEATURED CAMPFIRE SERVICE — shown on the Events page outside the gallery tab */}
       <section className="bg-paper">
         <div className="wrap py-10 md:py-14">
-          <figure className="w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-ink/5" data-reveal>
-            <Image src={photos.campfire.src} alt={photos.campfire.alt} width={photos.campfire.w} height={photos.campfire.h} sizes="(min-width: 672px) 672px, 100vw" className="aspect-[4/3] w-full object-cover" />
-            <figcaption className="px-4 py-3 text-sm text-muted">Campfire services, every Wednesday in March. Hot dogs, s’mores, singing by the fire and a Bible study.</figcaption>
-          </figure>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <figure className="w-full overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-ink/5" data-reveal>
+              <Image src={photos.campfire.src} alt={photos.campfire.alt} width={photos.campfire.w} height={photos.campfire.h} sizes="(min-width: 768px) 50vw, 100vw" className="aspect-[4/3] w-full object-cover" />
+              <figcaption className="px-4 py-3 text-sm text-muted">Campfire services, every Wednesday in March. Hot dogs, s’mores, singing by the fire and a Bible study.</figcaption>
+            </figure>
+            <figure className="w-full overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-ink/5" data-reveal="1">
+              <Image src={photos.openBible.src} alt={photos.openBible.alt} width={photos.openBible.w} height={photos.openBible.h} sizes="(min-width: 768px) 50vw, 100vw" className="aspect-[4/3] w-full object-cover" />
+              <figcaption className="px-4 py-3 text-sm text-muted">God’s Word, at the heart of every gathering.</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
