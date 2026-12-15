@@ -217,7 +217,7 @@ export default async function Events() {
               })}
             </div>
             <div className="mt-7">
-              <h4 className="display-soft text-xl">Other repairs and improvements</h4>
+              <h4 className="display-soft text-xl">Other repairs and improvements — 2026</h4>
               <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
                 {["renovationWall", "muralPainting", "roof", "bathroomReno", "churchFront", "churchSunset", "steepleSunset", "welcomeWall"].map((key) => {
                   const photo = photos[key as keyof typeof photos];
