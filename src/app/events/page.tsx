@@ -141,6 +141,7 @@ export default async function Events() {
         </div>
       </section>
 
+      <EventsTabs>
       {/* THE CALENDAR ITSELF */}
       <section id="calendar" className="scroll-mt-20 bg-paper-deep">
         <div className="wrap py-16 md:py-24">
