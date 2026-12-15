@@ -3,8 +3,8 @@ import Image from "next/image";
 import PageHead from "@/components/PageHead";
 
 export const metadata: Metadata = {
-  title: "Baptism Gallery",
-  description: "Photos from a special baptism service at Bethel Baptist Church in Hernando, Florida.",
+  title: "Baptisms",
+  description: "Photos from baptism services at Bethel Baptist Church in Hernando, Florida.",
 };
 
 const baptismPhotos = [
@@ -23,7 +23,7 @@ export default function GalleryPage() {
     <>
       <PageHead
         eyebrow="Celebrating new life in Christ"
-        title={<>Baptism <span className="script text-gold-light">Gallery.</span></>}
+        title={<>Baptisms <span className="script text-gold-light">Gallery.</span></>}
         lede="A special evening celebrating these public professions of faith. We thank the Lord for each one who followed Him in baptism."
       />
       <section className="bg-paper">
