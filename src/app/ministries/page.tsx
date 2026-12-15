@@ -60,7 +60,6 @@ const prayerSections = [
       "Bankert family (health/mom’s eye & lupus)",
       "Cifelli family (parents/grandparents/cousin Eva)",
       "Alex Mosh (seizures/brain surgery on 11/23/26)",
-      "Yvette O’Donell’s Mom (stage 4)",
       "Tim Gabbert (in hospital, fell)",
       "Aunt Joyce (bereavement)",
       "Dawn (bone cancer)",
