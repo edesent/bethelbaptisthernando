@@ -238,9 +238,9 @@ export default function Ministries() {
             Please keep these families, individuals, missionaries, and special needs in your prayers.
             We invite our church family to pray faithfully and respectfully for each request.
           </p>
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 columns-1 gap-6 md:columns-2 lg:columns-3">
             {prayerSections.map((section, index) => (
-              <section key={section.title} className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-ink/5" data-reveal={String(index)}>
+              <section key={section.title} className="mb-6 inline-block w-full break-inside-avoid rounded-2xl bg-white p-6 shadow-sm ring-1 ring-ink/5" data-reveal={String(index)}>
                 <h3 className="display-soft text-2xl">{section.title}</h3>
                 {section.requests.length > 0 ? (
                   <ol className="mt-5 list-decimal space-y-2.5 pl-5 text-ink/85 marker:font-semibold marker:text-gold-deep">
