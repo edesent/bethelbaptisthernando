@@ -102,7 +102,6 @@ const prayerSections = [
     requests: [
       "Patty Thompson/Gayle Anderson (heart procedure recovery/taking care)",
       "Emmitt/Clark/Shawn/Kevin (unspoken/health/job/dizzy & back)",
-      "Shulers/Shawn/Kevin (traveling)",
     ],
   },
   { title: "Womack Family", requests: ["Marriage", "Unspoken"] },
