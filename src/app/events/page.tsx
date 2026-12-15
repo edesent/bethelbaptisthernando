@@ -191,6 +191,7 @@ export default async function Events() {
           </div>
         </div>
       </section>
+      </EventsTabs>
     </>
   );
 }
