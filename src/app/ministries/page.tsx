@@ -105,7 +105,7 @@ const prayerSections = [
       "Shulers/Shawn/Kevin (traveling)",
     ],
   },
-  { title: "Womack Family", requests: ["Marriage"] },
+  { title: "Womack Family", requests: ["Marriage", "Unspoken"] },
   {
     title: "Special Needs",
     requests: ["American leaders", "Military", "1st responders", "Israel", "Unspokens"],
