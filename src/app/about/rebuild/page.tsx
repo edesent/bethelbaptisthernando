@@ -95,8 +95,7 @@ export default function Rebuild() {
             <p className="eyebrow text-gold-light">Still to do</p>
             <h2 className="display mt-3 text-4xl sm:text-5xl">The building fund.</h2>
             <p className="mt-4 text-white/80">
-              The church is still praying toward {giving.buildingGoal} of repairs on its buildings, and is looking for a minivan for the
-              transportation ministry. Every dollar goes to the building or the gospel; nobody at Bethel draws a salary from it.
+              The church is praying for $150,000 to help provide a new church building and a minivan for the transportation ministry. Every dollar given goes toward this need or the gospel; nobody at Bethel draws a salary from it.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 md:justify-end" data-reveal="1">
