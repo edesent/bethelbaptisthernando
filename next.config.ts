@@ -14,7 +14,6 @@ const nextConfig: NextConfig = {
       { source: "/pastor", destination: "/about#pastor", permanent: true },
       { source: "/history", destination: "/about#history", permanent: true },
       { source: "/beliefs", destination: "/about/beliefs", permanent: true },
-      { source: "/gallery", destination: "/about/rebuild", permanent: true },
       { source: "/give-online", destination: "/give", permanent: true },
       { source: "/service-times", destination: "/visit", permanent: true },
       // The private visitors page moved to /stats.
