@@ -45,7 +45,7 @@ export default async function Events() {
           </>
         }
         lede="This page reads the church’s own calendar, so what you see here is what is actually happening."
-        photo="lunchHall"
+        photo={false}
         position="center 40%"
       />
 
