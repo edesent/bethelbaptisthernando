@@ -4,24 +4,34 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 /**
- * A video poster that opens the YouTube player in a lightbox instead of
- * sending people off to YouTube. Esc or a click on the dark backdrop closes it.
+ * A video poster that opens the player in a lightbox instead of sending
+ * people off to YouTube or Facebook. Esc or a click on the dark backdrop
+ * closes it. Pass a YouTube `id`, or a Facebook `embed` URL and `poster`.
+ * With only `href` (a Facebook post we can't embed) the poster is a link out.
  */
 export default function VideoLightbox({
   id,
+  embed,
+  poster: posterProp,
+  href,
   title,
   caption,
   live = false,
   className = "",
 }: {
-  id: string;
+  id?: string;
+  embed?: string;
+  poster?: string;
+  href?: string;
   title: string;
   caption?: string;
   live?: boolean;
   className?: string;
 }) {
   const [open, setOpen] = useState(false);
-  const [poster, setPoster] = useState(`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`);
+  const [poster, setPoster] = useState(posterProp ?? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`);
+  const src = embed ?? (id ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1` : null);
+  const linkOut = !src && href;
 
   useEffect(() => {
     if (!open) return;
@@ -36,11 +46,11 @@ export default function VideoLightbox({
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
+      <Poster
+        linkOut={linkOut || undefined}
+        onPlay={() => setOpen(true)}
         className={`group relative block w-full overflow-hidden rounded-2xl bg-black text-left shadow-2xl ${className}`}
-        aria-label={`Play: ${title}`}
+        label={linkOut ? `Watch on Facebook: ${title}` : `Play: ${title}`}
       >
         <Image
           src={poster}
@@ -48,7 +58,7 @@ export default function VideoLightbox({
           width={1280}
           height={720}
           unoptimized
-          onError={() => setPoster(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`)}
+          onError={() => id && !posterProp && setPoster(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`)}
           className="aspect-video w-full object-cover transition duration-500 group-hover:scale-[1.02]"
         />
         <span className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.75),rgba(0,0,0,0.05)_55%)]" aria-hidden />
@@ -65,9 +75,9 @@ export default function VideoLightbox({
           </span>
         </span>
         {caption && <span className="time absolute inset-x-0 bottom-0 p-3 text-[0.8rem] font-bold leading-snug text-white sm:p-4 sm:text-base">{caption}</span>}
-      </button>
+      </Poster>
 
-      {open && (
+      {open && src && (
         <div
           role="dialog"
           aria-modal="true"
@@ -89,7 +99,7 @@ export default function VideoLightbox({
             <div className="overflow-hidden rounded-2xl bg-black shadow-2xl ring-1 ring-white/20">
               <iframe
                 title={title}
-                src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`}
+                src={src}
                 className="aspect-video w-full"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
                 allowFullScreen
@@ -99,5 +109,31 @@ export default function VideoLightbox({
         </div>
       )}
     </>
+  );
+}
+
+function Poster({
+  linkOut,
+  onPlay,
+  className,
+  label,
+  children,
+}: {
+  linkOut?: string;
+  onPlay: () => void;
+  className: string;
+  label: string;
+  children: React.ReactNode;
+}) {
+  if (linkOut)
+    return (
+      <a href={linkOut} target="_blank" rel="noopener" className={className} aria-label={label}>
+        {children}
+      </a>
+    );
+  return (
+    <button type="button" onClick={onPlay} className={className} aria-label={label}>
+      {children}
+    </button>
   );
 }

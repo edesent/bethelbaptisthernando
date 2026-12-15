@@ -7,30 +7,39 @@ import VideoLightbox from "@/components/VideoLightbox";
 import { photos } from "@/lib/photos";
 import { church } from "@/lib/site";
 import streamDates from "@/data/stream-dates.json";
-import { allStreams, fmtPublished, fmtStart, fmtStreamDate, liveStatus, recentVideos, streamDetail } from "@/lib/youtube";
+import { fbVideos } from "@/lib/facebook";
+import { fbPlayable, fbWhen, featuredStream, isService, type Playable } from "@/lib/streams";
+import { allStreams, fmtStart, fmtStreamDate, streamDetail } from "@/lib/youtube";
 
 export const metadata: Metadata = {
   title: "Watch",
-  description: `${church.name} streams every service live on YouTube: Sunday School, both Sunday services and Wednesday Bible study.`,
+  description: `${church.name} streams every service live on Facebook: Sunday School, both Sunday services and Wednesday Bible study.`,
 };
 
 const PER_PAGE = 12;
 
 export default async function Watch({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   const { page: pageParam } = await searchParams;
-  const [live, videos, streams] = await Promise.all([liveStatus(), recentVideos(10), allStreams()]);
+  const fb = await fbVideos();
+  const [stream, streams] = await Promise.all([featuredStream(fb), allStreams()]);
   // Streams that lasted under three minutes are false starts; the full service follows them.
   const known = (id: string) => (streamDates as Record<string, { minutes: number | null }>)[id]?.minutes ?? null;
-  const latest = videos.find((v) => (known(v.id) ?? 99) >= 3) ?? videos[0];
-  const featured = live.state === "live" ? live.id : latest.id;
-  const archive = streams.filter((v) => v.id !== featured && !(known(v.id) !== null && (known(v.id) as number) < 3));
+  // Facebook first (newest), then the YouTube years.
+  type Tile = { key: string; video: Playable; title: string; when: string; yt?: string };
+  const archive: Tile[] = [
+    ...(fb ?? [])
+      .filter((v) => isService(v) && v.href !== stream.video.href)
+      .map((v) => ({ key: v.id, video: fbPlayable(v), title: v.title, when: fbWhen(v) })),
+    ...streams
+      .filter((v) => v.id !== stream.video.id && !(known(v.id) !== null && (known(v.id) as number) < 3))
+      .map((v) => ({ key: v.id, video: { id: v.id }, title: v.title, when: v.when.replace(/^Streamed /, ""), yt: v.id })),
+  ];
   const pages = Math.max(1, Math.ceil(archive.length / PER_PAGE));
   const page = Math.min(pages, Math.max(1, Number(pageParam) || 1));
   const rest = archive.slice((page - 1) * PER_PAGE, page * PER_PAGE);
-  // The real day and time each one started, for this page only.
-  const details = new Map((await Promise.all([featured, ...rest.map((v) => v.id)].map((id) => streamDetail(id)))).map((d) => [d.id, d]));
-  const when = (id: string, fallback: string) => fmtStreamDate(details.get(id) ?? null) || fallback;
-  const featuredWhen = when(featured, fmtPublished(latest.published));
+  // The real day and time each YouTube one started, for this page only.
+  const details = new Map((await Promise.all(rest.flatMap((v) => (v.yt ? [streamDetail(v.yt)] : [])))).map((d) => [d.id, d]));
+  const when = (v: Tile) => (v.yt ? fmtStreamDate(details.get(v.yt) ?? null) : "") || v.when;
   const pageLink = (n: number) => (n === 1 ? "/watch#services" : `/watch?page=${n}#services`);
   return (
     <>
@@ -41,35 +50,35 @@ export default async function Watch({ searchParams }: { searchParams: Promise<{ 
             Every service, <span className="script text-gold-light">live.</span>
           </>
         }
-        lede="Sunday School at ten, the morning service at eleven, the afternoon service at one, Bible study Wednesday at seven. All of it goes out on YouTube, and stays there afterward."
+        lede="Sunday School at ten, the morning service at eleven, the afternoon service at one, Bible study Wednesday at seven. All of it goes out live on the church’s Facebook page, and stays there afterward."
         photo="pastorPreaching"
         position="center 35%"
       />
       <section className="bg-paper">
         <div className="wrap grid gap-12 py-16 md:grid-cols-[1.2fr_0.8fr] md:py-24">
           <div data-reveal>
-            <VideoLightbox
-              id={featured}
-              title={live.state === "live" ? "Bethel Baptist Church, live" : `${latest.title}, ${featuredWhen}`}
-              caption={live.state === "live" ? "Streaming now" : `Latest · ${featuredWhen}`}
-              live={live.state === "live"}
-            />
-            {live.state === "upcoming" && (
+            <VideoLightbox {...stream.video} title={stream.title} caption={stream.live ? "Streaming now" : `Latest · ${stream.when}`} live={stream.live} />
+            {stream.upcoming && (
               <p className="mt-3 text-sm text-muted">
-                Next stream <span className="time font-bold text-ink">{fmtStart(live.startsAt)}</span>.
+                Next stream <span className="time font-bold text-ink">{fmtStart(stream.upcoming)}</span>.
               </p>
             )}
           </div>
           <div data-reveal="1">
-            <p className="eyebrow text-gold-deep">On YouTube</p>
+            <p className="eyebrow text-gold-deep">On Facebook</p>
             <h2 className="display mt-3 text-4xl">Bethel Baptist Church, Hernando</h2>
             <p className="mt-4 text-ink/80">
-              The channel streams every service, so the newest video is the last one that happened. Subscribe and YouTube will tell you
-              when the next one starts.
+              Every service streams live on the church’s Facebook page, so the newest video is the last one that happened. Follow the page
+              and Facebook will tell you when the next one starts. Services from before December 2026 are on the YouTube channel.
             </p>
-            <a href={church.youtube} className="btn btn-gold mt-6" rel="noopener">
-              Open the channel
-            </a>
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <a href={church.facebook} className="btn btn-gold" rel="noopener">
+                Open the Facebook page
+              </a>
+              <a href={church.youtube} className="text-sm font-bold text-gold-deep underline underline-offset-4" rel="noopener">
+                YouTube channel
+              </a>
+            </div>
             <div className="mt-10 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-ink/5">
               <p className="eyebrow text-gold-deep">When we go live</p>
               <ul className="mt-3 space-y-2">
@@ -107,8 +116,8 @@ export default async function Watch({ searchParams }: { searchParams: Promise<{ 
           </div>
           <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" data-reveal="1">
             {rest.map((v) => (
-              <li key={v.id}>
-                <VideoLightbox id={v.id} title={`${v.title} · ${when(v.id, v.when)}`} caption={when(v.id, v.when.replace(/^Streamed /, ""))} className="shadow-md" />
+              <li key={v.key}>
+                <VideoLightbox {...v.video} title={`${v.title} · ${when(v)}`} caption={when(v)} className="shadow-md" />
               </li>
             ))}
           </ul>

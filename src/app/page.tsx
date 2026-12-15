@@ -6,17 +6,14 @@ import OpenChat from "@/components/OpenChat";
 import VideoLightbox from "@/components/VideoLightbox";
 import Phone from "@/components/Phone";
 import { comingUp, fmtDay, fmtTime, relativeDay, thisWeek } from "@/lib/calendar";
-import streamDates from "@/data/stream-dates.json";
-import { fmtPublished, fmtStart, fmtStreamDate, liveStatus, recentVideos, streamDetail } from "@/lib/youtube";
+import { fmtStart } from "@/lib/youtube";
+import { featuredStream } from "@/lib/streams";
 import { photos } from "@/lib/photos";
 import { banners, church, counseling, giving, lunchRotation, pastor } from "@/lib/site";
 import { nowInChurch } from "@/lib/calendar";
 
 export default async function Home() {
-  const [week, specials, live, videos] = await Promise.all([thisWeek(7), comingUp(120, 3), liveStatus(), recentVideos(10)]);
-  const latest = videos.find((v) => ((streamDates as Record<string, { minutes: number | null }>)[v.id]?.minutes ?? 99) >= 3) ?? videos[0];
-  const featured = live.state === "live" ? live.id : latest.id;
-  const latestWhen = fmtStreamDate(await streamDetail(latest.id)) || fmtPublished(latest.published);
+  const [week, specials, stream] = await Promise.all([thisWeek(7), comingUp(120, 3), featuredStream()]);
   const today = nowInChurch().date;
   const liveBanners = banners.filter((b) => !b.endsOn || b.endsOn >= today);
 
@@ -317,25 +314,27 @@ export default async function Home() {
       <section className="bg-brown-deep text-white">
         <div className="wrap grid gap-12 py-20 md:grid-cols-2 md:py-28">
           <div data-reveal>
-            <p className="eyebrow text-gold-light">{live.state === "live" ? "Live right now" : "Every service, live"}</p>
-            <h2 className="display mt-3 text-4xl sm:text-5xl">{live.state === "live" ? "We’re on. Come on in." : "Watch from home."}</h2>
+            <p className="eyebrow text-gold-light">{stream.live ? "Live right now" : "Every service, live"}</p>
+            <h2 className="display mt-3 text-4xl sm:text-5xl">{stream.live ? "We’re on. Come on in." : "Watch from home."}</h2>
             <p className="mt-5 text-white/80">
-              {live.state === "live"
+              {stream.live
                 ? "The service is streaming this minute. Tap the picture and you’re in the room."
-                : live.state === "upcoming"
-                  ? `Next stream ${fmtStart(live.startsAt)}. Until then, here is the latest one.`
-                  : "Sunday School, both Sunday services and Wednesday night all stream on YouTube. This is the latest one; tap it to watch right here."}
+                : stream.upcoming
+                  ? `Next stream ${fmtStart(stream.upcoming)}. Until then, here is the latest one.`
+                  : stream.video.embed || stream.video.id
+                    ? "Sunday School, both Sunday services and Wednesday night all stream live on Facebook. This is the latest one; tap it to watch right here."
+                    : "Sunday School, both Sunday services and Wednesday night all stream live on Facebook. This is the latest one; tap it to watch."}
             </p>
             <div className="mt-6">
               <VideoLightbox
-                id={featured}
-                title={live.state === "live" ? "Bethel Baptist Church, live" : `${latest.title}, ${latestWhen}`}
-                caption={live.state === "live" ? "Streaming now from the sanctuary" : `Latest · ${latestWhen}`}
-                live={live.state === "live"}
+                {...stream.video}
+                title={stream.title}
+                caption={stream.live ? "Streaming now from the sanctuary" : `Latest · ${stream.when}`}
+                live={stream.live}
               />
             </div>
             <Link href="/watch" className="mt-4 inline-block text-sm font-bold text-gold-light underline underline-offset-4">
-              More services and the full channel
+              More services and past streams
             </Link>
           </div>
           <div data-reveal="1">
