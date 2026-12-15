@@ -211,6 +211,7 @@ export default async function Events() {
                     </div>
                     <p className="mt-3 text-sm text-ink/70">{pair.note}</p>
                     {extra && <figure className="mt-4 max-w-sm"><Image src={extra.src} alt={extra.alt} width={extra.w} height={extra.h} className="aspect-[4/3] w-full rounded-xl object-cover" /><figcaption className="mt-2 text-xs text-muted">{"extraLabel" in pair ? pair.extraLabel : "Additional view"}</figcaption></figure>}
+                    {"secondAfter" in pair && pair.secondAfter && (() => { const finished = photos[pair.secondAfter as keyof typeof photos]; return <figure className="mt-4 max-w-sm"><Image src={finished.src} alt={finished.alt} width={finished.w} height={finished.h} className="aspect-[4/3] w-full rounded-xl object-cover" /><figcaption className="mt-2 text-xs font-bold uppercase tracking-wider text-muted">{"secondAfterLabel" in pair ? pair.secondAfterLabel : "After"}</figcaption></figure>; })()}
                   </article>
                 );
               })}
