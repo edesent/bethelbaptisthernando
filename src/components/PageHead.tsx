@@ -8,6 +8,7 @@ export default function PageHead({
   lede,
   photo = "congregation",
   position = "center",
+  black = false,
 }: {
   eyebrow: string;
   title: React.ReactNode;
