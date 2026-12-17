@@ -105,7 +105,7 @@ export default function Visit() {
           </div>
           <div className="grid gap-3 self-start" data-reveal="1">
             <figure className="overflow-hidden rounded-2xl shadow-lg">
-              <Image src={photos.sanctuary.src} alt={photos.sanctuary.alt} width={photos.sanctuary.w} height={photos.sanctuary.h} sizes="(min-width: 768px) 40vw, 100vw" className="w-full" />
+              <Image src="/img-4782.jpeg" alt="Bethel Baptist Church sanctuary" width={photos.sanctuary.w} height={photos.sanctuary.h} sizes="(min-width: 768px) 40vw, 100vw" className="w-full" />
               <figcaption className="bg-paper-deep px-4 py-2 text-sm text-muted">The sanctuary. Sit anywhere.</figcaption>
             </figure>
             <div className="grid grid-cols-2 gap-3">
