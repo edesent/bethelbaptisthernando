@@ -66,7 +66,7 @@ function rateLimited(key: string, max = 6) {
 const fake = () => NextResponse.json({ ok: true });
 
 type Body = Record<string, unknown>;
-type Built = { text: string; subject: string; name: string; contact: string } | { error: string } | { spam: true };
+type Built = { text: string; plain: string; subject: string; name: string; contact: string; email: string } | { error: string } | { spam: true };
 
 const COMMON = ["kind", "token", "website", "company"];
 
@@ -88,7 +88,11 @@ function rideMessage(b: Body): Built {
     subject: "🚐 Someone needs a ride to church",
     name,
     contact,
+    email: "",
     text: [`*🚐 Ride request — ${church.short} website*`, `*Name:* ${name}`, `*Phone:* ${contact}`, `*Pick up at:* ${address}`, notes && `*Notes:* ${notes}`]
+      .filter(Boolean)
+      .join("\n"),
+    plain: ["Ride request from the Bethel Baptist Church website", "", `Name: ${name}`, `Phone: ${contact}`, `Pick up at: ${address}`, notes && `Notes: ${notes}`]
       .filter(Boolean)
       .join("\n"),
   };
@@ -109,12 +113,22 @@ function prayerMessage(b: Body): Built {
     subject: confidential ? "🙏 Prayer request (pastor only)" : "🙏 Prayer request",
     name: name || "Not given",
     contact: contact || "Not given",
+    email: contact.includes("@") ? contact : "",
     text: [
       `*🙏 Prayer request — ${church.short} website*`,
       confidential && "_Pastor only — please keep confidential_",
       `>${request.replace(/\n/g, "\n>")}`,
       name && `*Name:* ${name}`,
       contact && `*Contact:* ${contact}`,
+    ]
+      .filter(Boolean)
+      .join("\n"),
+    plain: [
+      confidential ? "Confidential prayer request from the Bethel Baptist Church website" : "Prayer request from the Bethel Baptist Church website",
+      "",
+      request,
+      name && `Name: ${name}`,
+      contact && `Contact: ${contact}`,
     ]
       .filter(Boolean)
       .join("\n"),
@@ -141,11 +155,36 @@ function contactMessage(b: Body): Built {
     subject: `✉️ ${topic || "New message"} — contact page`,
     name,
     contact: [email, phone].filter(Boolean).join(" · "),
+    email,
     text: [`*✉️ New message — ${church.short} website*`, `*Name:* ${name}`, email && `*Email:* ${email}`, phone && `*Phone:* ${phone}`, topic && `*About:* ${topic}`]
       .filter(Boolean)
       .concat("", message)
       .join("\n"),
+    plain: ["New message from the Bethel Baptist Church website", "", `Name: ${name}`, email && `Email: ${email}`, phone && `Phone: ${phone}`, topic && `About: ${topic}`]
+      .filter(Boolean)
+      .concat("", message)
+      .join("\n"),
   };
+}
+
+/** Email a copy of each valid form submission to the church as a backup to Slack. */
+async function emailRequest(built: { subject: string; plain: string; name: string; email: string }) {
+  const key = process.env.FORM_RESEND_API_KEY ?? process.env.RESEND_API_KEY;
+  const to = (process.env.FORM_EMAIL_TO ?? "bethelbaptist2289@gmail.com").split(",").map((s) => s.trim()).filter(Boolean);
+  if (!key || !to.length) return false;
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
+    body: JSON.stringify({
+      from: process.env.FORM_FROM_EMAIL ?? "Bethel Baptist Church website <noreply@dfd.llc>",
+      to,
+      ...(built.email ? { reply_to: built.email } : {}),
+      subject: `${built.subject.replace(/^\S+\s/, "")} (${built.name})`,
+      text: built.plain,
+    }),
+  }).catch(() => null);
+  if (!res?.ok) console.error("form email", res?.status, await res?.text().catch(() => ""));
+  return !!res?.ok;
 }
 
 export async function POST(request: Request) {
@@ -181,7 +220,7 @@ export async function POST(request: Request) {
   );
   const failed = NextResponse.json({ error: "We couldn’t send that just now. Please call the church instead." }, { status: 502 });
 
-  try {
+  const slack = (async () => {
     const res = webhook
       ? await fetch(webhook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: built.text }) })
       : await fetch(`${CHAT.origin}/api/chat/contact-form`, {
@@ -189,10 +228,11 @@ export async function POST(request: Request) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ apiKey: CHAT.apiKey, subject: built.subject, name: built.name, contact: built.contact, message: built.text }),
         });
-    if (res.status === 503) return notConnected;
-    if (!res.ok) throw new Error(String(res.status));
-  } catch {
-    return failed;
-  }
+    if (!res.ok) console.error("form slack", res.status);
+    return res.status;
+  })().catch(() => 0);
+  const [slackStatus, emailed] = await Promise.all([slack, emailRequest(built)]);
+  const slackOk = slackStatus >= 200 && slackStatus < 300;
+  if (!slackOk && !emailed) return slackStatus === 503 ? notConnected : failed;
   return NextResponse.json({ ok: true });
 }
