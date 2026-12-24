@@ -75,9 +75,9 @@ export default async function Home() {
       {/* THE PASTOR — his face and his welcome, first thing after the hero */}
       <section id="pastor" className="bg-paper">
         <div className="wrap grid items-center gap-10 py-16 md:grid-cols-[0.8fr_1.2fr] md:gap-14 md:py-24">
-          <div className="relative mx-auto w-full max-w-sm" data-reveal>
-            <figure className="overflow-hidden rounded-2xl shadow-2xl">
-              <Image src={photos.pastorFamilyCurrent.src} alt={photos.pastorFamilyCurrent.alt} width={photos.pastorFamilyCurrent.w} height={photos.pastorFamilyCurrent.h} sizes="(min-width: 768px) 32vw, 90vw" priority className="h-auto w-full" />
+          <div className="relative mx-auto w-full max-w-sm md:mx-0" data-reveal>
+            <figure className="relative aspect-[4/5] overflow-hidden rounded-2xl shadow-2xl">
+              <Image src={photos.pastorFamilyCurrent.src} alt={photos.pastorFamilyCurrent.alt} fill sizes="(min-width: 768px) 32vw, 90vw" priority className="object-cover object-left" />
             </figure>
             <figure className="absolute -bottom-6 -right-4 w-32 overflow-hidden rounded-xl border-4 border-paper shadow-xl sm:w-40 md:-right-8">
               <Image src={photos.ordination.src} alt={photos.ordination.alt} width={photos.ordination.w} height={photos.ordination.h} sizes="160px" className="h-auto w-full" />
