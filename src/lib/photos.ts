@@ -4,8 +4,8 @@
  * its YouTube stream. No stock, no AI.
  */
 export const photos = {
-  heroFamily: { src: "/hero.jpg", w: 1672, h: 941, alt: "Welcome to our church: Pastor Brandon Bankert, his wife and their children smiling in front of the pulpit and the cross, with Psalm 122:1" },
-  heroFamilyPhone: { src: "/hero-phone.jpg", w: 752, h: 941, alt: "Pastor Brandon Bankert, his wife and their children smiling in front of the pulpit and the cross" },
+  heroFamily: { src: "/photos/img-8241.jpeg", w: 1166, h: 1536, alt: "Pastor Brandon Bankert, his wife and their three children standing together in front of the cross at Bethel Baptist Church" },
+  heroFamilyPhone: { src: "/photos/img-8241.jpeg", w: 1166, h: 1536, alt: "Pastor Brandon Bankert, his wife and their three children standing together in front of the cross at Bethel Baptist Church" },
   lunchLadiesBlue: { src: "/photos/lunch-ladies-blue.jpg", w: 1512, h: 1494, alt: "The church family down a long table with a blue runner at a Sunday lunch, plates full" },
   lunchTableClose: { src: "/photos/lunch-table-close.jpg", w: 1350, h: 1800, alt: "A lunch table set with floral plates, greenery and a blue runner" },
   pulpitBible: { src: "/photos/pulpit-bible.jpg", w: 1800, h: 1350, alt: "The open Bible on the communion table, carved with This do in remembrance of me" },
