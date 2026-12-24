@@ -33,7 +33,7 @@ export const photos = {
   churchFront: { src: "/photos/church-front.jpg", w: 640, h: 480, alt: "The front of the church on a sunny day: white metal siding, black trim, a tall white steeple" },
   steepleSunset: { src: "/photos/steeple-sunset.jpg", w: 640, h: 480, alt: "The steeple against a pink evening sky" },
   pastorFamily: { src: "/photos/pastor-family.jpg", w: 640, h: 480, alt: "Pastor Brandon Bankert with his wife and their three children in front of the pulpit" },
-  pastorFamilyCurrent: { src: "/photos/pastor-brandon-family.jpg", w: 2856, h: 2142, alt: "Pastor Brandon Bankert with his wife and their three children in front of the cross at Bethel Baptist Church" },
+  pastorFamilyCurrent: { src: "/photos/img-8241.jpeg", w: 1166, h: 1536, alt: "Pastor Brandon Bankert, his wife and their three children standing together in front of the cross at Bethel Baptist Church" },
   pastorAndWife: { src: "/photos/pastor-and-wife.jpg", w: 480, h: 640, alt: "Pastor Bankert in a flag tie with his wife outside the church" },
   sanctuary: { src: "/photos/sanctuary.jpg", w: 640, h: 480, alt: "The sanctuary after the rebuild: burgundy chairs, a new wood platform, a wooden cross on the white wall" },
   sanctuaryMural: { src: "/photos/sanctuary-mural.jpg", w: 640, h: 480, alt: "The hand-painted mural behind the pulpit: a cross on a golden hill under a sunrise sky" },
