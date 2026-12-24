@@ -79,7 +79,7 @@ export default async function Home() {
             <figure className="overflow-hidden rounded-2xl shadow-2xl">
               <Image src={photos.pastorFamilyCurrent.src} alt={photos.pastorFamilyCurrent.alt} width={photos.pastorFamilyCurrent.w} height={photos.pastorFamilyCurrent.h} sizes="(min-width: 768px) 32vw, 90vw" priority className="h-auto w-full" />
             </figure>
-            <figure className="absolute -bottom-6 -right-4 w-32 overflow-hidden rounded-xl border-4 border-paper shadow-xl sm:w-40 md:-right-8">
+            <figure className="absolute -bottom-6 -left-4 w-32 overflow-hidden rounded-xl border-4 border-paper shadow-xl sm:w-40 md:-left-8">
               <Image src={photos.ordination.src} alt={photos.ordination.alt} width={photos.ordination.w} height={photos.ordination.h} sizes="160px" className="h-auto w-full" />
             </figure>
           </div>
