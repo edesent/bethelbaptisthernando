@@ -21,38 +21,40 @@ export default async function Home() {
     <>
       {/* HERO — the church's own welcome picture: the Bankerts at the pulpit, their words on it */}
       <section className="relative isolate overflow-hidden bg-[#efe6d6] text-ink">
-        {/* Desktop: the whole picture, their "Welcome to our church" lettering included */}
-        <div className="relative hidden h-[min(80svh,52rem)] min-h-[34rem] lg:block">
-          <Image src={photos.heroFamily.src} alt={photos.heroFamily.alt} fill priority sizes="100vw" className="object-cover object-[center_30%]" />
-          <h1 className="sr-only">Welcome to our church. A family church in Hernando with a seat saved for you.</h1>
-          <div className="absolute inset-x-0 bottom-0 h-40 bg-[linear-gradient(to_top,rgba(60,38,20,0.55),transparent)]" aria-hidden />
-          <div className="wrap absolute inset-x-0 bottom-0 flex flex-wrap items-center gap-3 pb-8" data-reveal>
-            <Link href="/visit" className="btn btn-gold text-base">
-              Plan your Sunday
-            </Link>
-            <Link href="/watch" className="btn btn-white text-base">
-              <span className="inline-block h-2.5 w-2.5 rounded-full bg-red-500 shadow-[0_0_0_4px_rgba(239,68,68,0.35)]" aria-hidden />
-              Watch a service
-            </Link>
+        {/* Desktop: keep the full family portrait visible, with the welcome and verse beside it */}
+        <div className="wrap hidden min-h-[34rem] items-center gap-10 py-10 lg:grid lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+          <div className="relative mx-auto w-full max-w-[30rem] overflow-hidden rounded-2xl">
+            <div className="relative aspect-[1166/1536] w-full">
+              <Image src={photos.heroFamily.src} alt={photos.heroFamily.alt} fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="object-contain" />
+            </div>
+          </div>
+          <div className="py-8" data-reveal>
+            <p className="script text-4xl text-gold">Welcome to our church</p>
+            <h1 className="display mt-3 text-5xl leading-[0.98] xl:text-6xl">A family church in Hernando with a seat saved for you.</h1>
+            <p className="mt-5 text-lg text-ink/75">“I was glad when they said unto me, Let us go into the house of the Lord.” Psalm 122:1</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href="/visit" className="btn btn-gold text-base">Plan your Sunday</Link>
+              <Link href="/watch" className="btn btn-white text-base">
+                <span className="inline-block h-2.5 w-2.5 rounded-full bg-red-500 shadow-[0_0_0_4px_rgba(239,68,68,0.35)]" aria-hidden />
+                Watch a service
+              </Link>
+            </div>
           </div>
         </div>
-        {/* Phone and tablet: the family, then the welcome in type */}
+        {/* Phone and tablet: show the complete portrait without cropping, then the welcome and verse */}
         <div className="lg:hidden">
-          <div className="relative aspect-square w-full sm:aspect-[16/10]">
-            <Image src={photos.heroFamilyPhone.src} alt={photos.heroFamilyPhone.alt} fill priority sizes="100vw" className="object-cover object-[center_15%]" />
-            <div className="absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(to_top,#efe6d6,transparent)]" aria-hidden />
+          <div className="relative mx-auto w-full max-w-[34rem] bg-[#efe6d6]">
+            <div className="relative aspect-[1166/1536] w-full">
+              <Image src={photos.heroFamilyPhone.src} alt={photos.heroFamilyPhone.alt} fill priority sizes="100vw" className="object-contain" />
+            </div>
           </div>
-          <div className="wrap pb-8 pt-2 text-center">
+          <div className="wrap pb-8 pt-5 text-center">
             <p className="script text-[2rem] text-gold">Welcome to our church</p>
             <h1 className="display mt-1 text-[2.5rem] leading-[0.96]">A family church in Hernando with a seat saved for you.</h1>
             <p className="mt-3 text-ink/75">“I was glad when they said unto me, Let us go into the house of the Lord.” Psalm 122:1</p>
             <div className="mt-5 flex flex-wrap justify-center gap-3">
-              <Link href="/visit" className="btn btn-gold">
-                Plan your Sunday
-              </Link>
-              <Link href="/watch" className="btn btn-ink">
-                Watch a service
-              </Link>
+              <Link href="/visit" className="btn btn-gold">Plan your Sunday</Link>
+              <Link href="/watch" className="btn btn-ink">Watch a service</Link>
             </div>
           </div>
         </div>
